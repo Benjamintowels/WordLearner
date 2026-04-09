@@ -1,0 +1,904 @@
+/* ===== RESET & BASE ===== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  font-family: 'Comic Sans MS', 'Chalkboard SE', 'Arial Rounded MT Bold', cursive, sans-serif;
+  font-size: 26px;
+  overflow: hidden;        /* prevent scrollbar flash from spring overshoot */
+}
+
+body {
+  background: linear-gradient(135deg, #ffe066, #ff9de2, #a0e7ff, #b8f5d0, #ffe066);
+  background-size: 300% 300%;
+  animation: bgShift 14s ease-in-out infinite;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ===== SCREENS ===== */
+.screen {
+  display: none;
+  width: 100%;
+  min-height: 100vh;
+  padding: 30px 20px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.35s ease;
+}
+
+.screen.active {
+  display: flex;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.97); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* ===== BACK BUTTON ===== */
+.back-btn {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  background: #fff;
+  color: #555;
+  border: 3px solid #ccc;
+  border-radius: 50px;
+  padding: 10px 22px;
+  font-size: 22px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform 0.15s ease, background 0.15s ease;
+  z-index: 10;
+}
+
+.back-btn:hover {
+  transform: scale(1.08);
+  background: #f0f0f0;
+}
+
+/* ===== SCREEN 1 — START MENU ===== */
+#screen-start {
+  background: linear-gradient(160deg, #fff7c2 0%, #ffd6f5 55%, #c2f0ff 100%);
+  position: relative;
+}
+
+.title-img {
+  max-width: min(480px, 90vw);
+  width: 100%;
+  margin-bottom: 50px;
+  filter: drop-shadow(0 6px 16px rgba(0,0,0,0.18));
+  animation: floatTitle 3s ease-in-out infinite;
+}
+
+@keyframes floatTitle {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-10px); }
+}
+
+/* ===== SCREEN 2 — RHYMING MENU ===== */
+#screen-rhyming {
+  background: linear-gradient(160deg, #d4f5ff 0%, #ffe8fc 55%, #fffac2 100%);
+  position: relative;
+  gap: 24px;
+}
+
+.screen-title {
+  font-size: 2rem;
+  font-weight: bold;
+  background: linear-gradient(135deg, #ff6eb4, #a855f7, #3498db);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(2px 3px 0 rgba(0,0,0,0.12));
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.activity-buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  max-width: 500px;
+}
+
+/* ===== ACTIVITY 1 — GAME SCREEN ===== */
+#screen-activity1 {
+  background: linear-gradient(160deg, #e0ffe4 0%, #d4f5ff 100%);
+  position: relative;
+  justify-content: space-evenly;
+  padding-top: 80px;
+}
+
+/* ===== ACTIVITY 2 — GAME SCREEN ===== */
+#screen-activity2 {
+  background: linear-gradient(160deg, #fff3d4 0%, #ffd6f5 100%);
+  position: relative;
+  justify-content: space-evenly;
+  padding-top: 80px;
+}
+
+/* ===== ACTIVITY 3 — ODD ONE OUT ===== */
+#screen-activity3 {
+  background: linear-gradient(160deg, #fff5d4 0%, #ffe8d0 100%);
+  position: relative;
+  justify-content: space-evenly;
+  padding-top: 80px;
+  gap: 10px;
+}
+
+/* ===== ACTIVITY 4 — FLIP & MATCH ===== */
+#screen-activity4 {
+  background: linear-gradient(160deg, #ede4ff 0%, #d4e8ff 100%);
+  position: relative;
+  justify-content: space-evenly;
+  padding-top: 80px;
+  gap: 10px;
+}
+
+.a2-prompt-card {
+  cursor: pointer;
+  border-color: #ffb347;
+  background: linear-gradient(135deg, #fff8ee, #fff0d4);
+  font-size: 2rem;
+  font-weight: bold;
+  min-height: 160px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.a2-prompt-card:hover {
+  transform: scale(1.04);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+}
+
+/* ===== BUTTONS ===== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: none;
+  border-radius: 60px;
+  padding: 22px 44px;
+  font-family: inherit;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  text-align: center;
+  width: 100%;
+  max-width: 480px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+  box-shadow: 0 6px 0 rgba(0,0,0,0.18), 0 8px 20px rgba(0,0,0,0.12);
+  letter-spacing: 0.5px;
+  line-height: 1.3;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn:hover {
+  transform: scale(1.06) translateY(-2px);
+  box-shadow: 0 10px 0 rgba(0,0,0,0.15), 0 14px 28px rgba(0,0,0,0.14);
+  filter: brightness(1.05);
+}
+
+.btn:active {
+  transform: scale(0.98) translateY(2px);
+  box-shadow: 0 3px 0 rgba(0,0,0,0.18), 0 4px 10px rgba(0,0,0,0.10);
+}
+
+/* Colour variants */
+.btn-green {
+  background: linear-gradient(135deg, #2ecc71, #27ae60);
+  color: #fff;
+}
+
+.btn-blue {
+  background: linear-gradient(135deg, #3498db, #2980b9);
+  color: #fff;
+}
+
+.btn-orange {
+  background: linear-gradient(135deg, #ff922b, #e67e22);
+  color: #fff;
+}
+
+.btn-purple {
+  background: linear-gradient(135deg, #a855f7, #7b2ff7);
+  color: #fff;
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, #f9ca24, #f0932b);
+  color: #fff;
+}
+
+.btn-pink {
+  background: linear-gradient(135deg, #ff6eb4, #e84393);
+  color: #fff;
+}
+
+/* ===== ACTIVITY 1 — ROUND COUNTER ===== */
+.round-counter {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: rgba(255,255,255,0.88);
+  border: 3px solid #d0a0ff;
+  border-radius: 50px;
+  padding: 10px 22px;
+  font-size: 22px;
+  font-weight: bold;
+  color: #7b2ff7;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.10);
+}
+
+/* ===== ACTIVITY 1 — CHOICES ROW ===== */
+.act1-choices-row {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+/* ===== ACTIVITY 1 — BOTTOM ROW ===== */
+.act1-bottom-row {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 50px;
+  width: 100%;
+  max-width: 720px;
+}
+
+.prompt-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.prompt-hint {
+  font-size: 20px;
+  color: #555;
+  font-weight: bold;
+  text-align: center;
+}
+
+/* ===== CARD ===== */
+.card {
+  background: #fff;
+  border-radius: 20px;
+  border: 3px solid #ddd;
+  padding: 16px 12px;
+  width: 150px;
+  text-align: center;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.card:active {
+  cursor: grabbing;
+}
+
+.card:hover {
+  transform: scale(1.06);
+  box-shadow: 0 8px 22px rgba(0,0,0,0.18);
+}
+
+.card img {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.card-label {
+  font-size: 18px;
+  font-weight: bold;
+  margin-top: 8px;
+  color: #333;
+  pointer-events: none;
+}
+
+/* Prompt card — static, not draggable */
+.prompt-card {
+  cursor: default;
+  border-color: #a0c4ff;
+  background: linear-gradient(135deg, #f0f8ff, #e8f5ff);
+}
+
+.prompt-card:hover {
+  transform: none;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+}
+
+/* ===== DROP ZONE ===== */
+.drop-zone {
+  width: 150px;
+  min-height: 200px;
+  border: 4px dashed #bbb;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255,255,255,0.5);
+  transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+}
+
+.drop-zone .drop-label {
+  color: #bbb;
+  font-size: 18px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.drop-zone.drag-over {
+  border: 4px solid #2ecc71;
+  box-shadow: 0 0 28px rgba(46, 204, 113, 0.55);
+  background: rgba(46, 204, 113, 0.08);
+}
+
+/* HUD images are created dynamically in JS — only the keyframe is needed here */
+@keyframes fadeOutAnim {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+
+.fade-out {
+  animation: fadeOutAnim 1.5s ease forwards;
+}
+
+/* ===== COMPLETION OVERLAY ===== */
+.completion-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.52);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 900;
+  animation: fadeIn 0.4s ease;
+}
+
+.completion-box {
+  background: linear-gradient(135deg, #fff7c2, #ffd6f5);
+  border-radius: 30px;
+  padding: 50px 60px;
+  text-align: center;
+  box-shadow: 0 16px 48px rgba(0,0,0,0.3);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  max-width: 90vw;
+}
+
+.completion-emoji {
+  font-size: 4rem;
+  line-height: 1;
+}
+
+.completion-text {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #7b2ff7;
+  text-shadow: 2px 3px 0 rgba(0,0,0,0.08);
+}
+
+.completion-buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+}
+
+/* ===== ACTIVITY 3 — TAP CARDS ===== */
+.a3-card {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.a3-card.correct {
+  border-color: #2ecc71 !important;
+  box-shadow: 0 0 32px rgba(46, 204, 113, 0.75) !important;
+  transform: scale(1.09) !important;
+  animation: none !important;
+}
+
+.a3-card.wrong {
+  border-color: #e74c3c !important;
+  box-shadow: 0 0 24px rgba(231, 76, 60, 0.6) !important;
+  animation: none !important;
+}
+
+/* ===== ACTIVITY 4 — FLIP CARD GRID ===== */
+.pairs-display {
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #7b2ff7;
+  background: rgba(255,255,255,0.72);
+  border: 2px solid #d0a0ff;
+  border-radius: 20px;
+  padding: 8px 28px;
+  text-align: center;
+}
+
+.a4-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 150px);
+  gap: 20px;
+  justify-content: center;
+}
+
+.flip-card {
+  width: 150px;
+  height: 185px;
+  perspective: 700px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.5s ease;
+  transform-style: preserve-3d;
+}
+
+.flip-card.flipped .flip-card-inner,
+.flip-card.matched .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+/* Subtle peek-tilt on hover (unflipped only) */
+.flip-card:not(.flipped):not(.matched):hover .flip-card-inner {
+  transform: rotateY(18deg);
+}
+
+.flip-card-front,
+.flip-card-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  border: 3px solid #c0a0ff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+}
+
+.flip-card-front {
+  background: linear-gradient(135deg, #a855f7, #3498db);
+  font-size: 2.8rem;
+  box-shadow: 0 4px 16px rgba(100, 60, 200, 0.3);
+}
+
+.flip-card-back {
+  background: #fff;
+  transform: rotateY(180deg);
+  padding: 12px 8px;
+  gap: 6px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+}
+
+.flip-card-back img {
+  width: 90px;
+  height: 90px;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}
+
+.flip-card-back .flip-label {
+  font-size: 16px;
+  font-weight: bold;
+  color: #333;
+  font-family: 'Comic Sans MS', 'Chalkboard SE', cursive, sans-serif;
+}
+
+/* Matched pair glow */
+.flip-card.matched .flip-card-back {
+  border-color: #2ecc71;
+  background: linear-gradient(135deg, #f0fff6, #c8f7d8);
+  box-shadow: 0 0 26px rgba(46, 204, 113, 0.6);
+}
+
+/* ===== ACTIVITY 5 — CARD DEAL ===== */
+#screen-activity5 {
+  background: linear-gradient(160deg, #e8f5e9 0%, #fce4ec 50%, #e3f2fd 100%);
+  position: relative;
+  justify-content: space-evenly;
+  padding-top: 80px;
+  gap: 10px;
+}
+
+.a5-prompt-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.a5-prompt-card {
+  cursor: pointer;
+  border-color: #26c6da;
+  background: linear-gradient(135deg, #e0f7fa, #b2ebf2);
+  min-width: 160px;
+  /* will-change set in JS only during animation, cleared after */
+}
+
+.a5-prompt-card:hover {
+  transform: scale(1.04);
+  box-shadow: 0 8px 22px rgba(0, 180, 210, 0.3);
+}
+
+.a5-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 150px);
+  gap: 22px;
+  justify-content: center;
+}
+
+.a5-card {
+  cursor: pointer;
+  touch-action: manipulation;
+  /* will-change set in JS only during animation, cleared after */
+}
+
+@keyframes a5Shake {
+  0%,100% { transform: translate(0, 0) scale(1); }
+  18%     { transform: translate(-14px, 0) rotate(-4deg) scale(1.03); }
+  36%     { transform: translate( 14px, 0) rotate( 4deg) scale(1.03); }
+  54%     { transform: translate(-8px,  0) rotate(-2deg) scale(1.01); }
+  72%     { transform: translate( 8px,  0) rotate( 2deg) scale(1.01); }
+}
+
+.a5-card.shaking {
+  animation: a5Shake 0.52s ease;
+  border-color: #e74c3c !important;
+  box-shadow: 0 0 22px rgba(231, 76, 60, 0.55) !important;
+}
+
+.btn-teal {
+  background: linear-gradient(135deg, #00c9a7, #0097a7);
+  color: #fff;
+}
+
+/* ===== STYLISTIC ENHANCEMENTS ===== */
+
+/* Vignette — darkens edges for depth */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 50%, transparent 40%, rgba(15, 0, 30, 0.5) 100%);
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Animated background */
+@keyframes bgShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Button light-sweep shimmer on hover */
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 55%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.38), transparent);
+  transform: skewX(-18deg);
+  transition: left 0.55s ease;
+  pointer-events: none;
+}
+.btn:hover::before {
+  left: 160%;
+}
+
+/* Drop zone pulse — invites interaction */
+@keyframes zonePulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(160, 100, 255, 0.4); border-color: #bbb; }
+  50%       { box-shadow: 0 0 0 14px rgba(160, 100, 255, 0); border-color: #c0a0ff; }
+}
+.drop-zone:not(.drag-over) {
+  animation: zonePulse 2.2s ease-in-out infinite;
+}
+
+/* Card hover rainbow glow */
+@keyframes cardGlow {
+  0%   { box-shadow: 0 8px 24px rgba(255,  80,  80, 0.55); }
+  25%  { box-shadow: 0 8px 24px rgba(255, 160,   0, 0.55); }
+  50%  { box-shadow: 0 8px 24px rgba( 60, 200, 100, 0.55); }
+  75%  { box-shadow: 0 8px 24px rgba( 80, 120, 255, 0.55); }
+  100% { box-shadow: 0 8px 24px rgba(200,  80, 255, 0.55); }
+}
+.card:hover {
+  animation: cardGlow 1.6s linear infinite;
+}
+
+/* Completion box — animated rainbow border */
+@keyframes rainbowBorder {
+  0%   { border-color: #ff6b6b; }
+  20%  { border-color: #ffa502; }
+  40%  { border-color: #2ecc71; }
+  60%  { border-color: #3498db; }
+  80%  { border-color: #a855f7; }
+  100% { border-color: #ff6b6b; }
+}
+.completion-box {
+  border: 4px solid #ff6b6b;
+  animation: rainbowBorder 2.5s linear infinite;
+}
+
+/* Round counter glow pulse */
+@keyframes counterGlow {
+  0%, 100% { box-shadow: 0 3px 10px rgba(123, 47, 247, 0.2); }
+  50%       { box-shadow: 0 3px 24px rgba(123, 47, 247, 0.6); }
+}
+.round-counter {
+  animation: counterGlow 2s ease-in-out infinite;
+}
+
+/* ===== NAME INPUT — START SCREEN ===== */
+.name-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  max-width: 420px;
+}
+
+.name-label {
+  font-size: 1.25rem;
+  font-weight: bold;
+  color: #7b2ff7;
+  text-align: center;
+  text-shadow: 1px 2px 0 rgba(0,0,0,0.08);
+}
+
+.name-input {
+  width: 100%;
+  padding: 18px 26px;
+  border: 3px solid #d0a0ff;
+  border-radius: 50px;
+  font-family: inherit;
+  font-size: 1.1rem;
+  text-align: center;
+  outline: none;
+  background: rgba(255,255,255,0.92);
+  color: #333;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+}
+
+.name-input:focus {
+  border-color: #a855f7;
+  box-shadow: 0 0 0 4px rgba(168,85,247,0.18), 0 4px 14px rgba(0,0,0,0.08);
+}
+
+@keyframes inputShake {
+  0%, 100% { transform: translateX(0); }
+  20%       { transform: translateX(-10px); }
+  40%       { transform: translateX( 10px); }
+  60%       { transform: translateX(-6px); }
+  80%       { transform: translateX(  6px); }
+}
+
+.name-input.name-error {
+  border-color: #e74c3c !important;
+  box-shadow: 0 0 0 4px rgba(231,76,60,0.18) !important;
+  animation: inputShake 0.48s ease;
+}
+
+/* ===== STUDENT INFO BAR (rhyming menu — top-right) ===== */
+.student-info-bar {
+  position: absolute;
+  top: 18px;
+  right: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255,255,255,0.92);
+  border: 2.5px solid #d0a0ff;
+  border-radius: 50px;
+  padding: 8px 10px 8px 18px;
+  font-size: 17px;
+  font-weight: bold;
+  color: #7b2ff7;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.10);
+  z-index: 50;
+  animation: counterGlow 2s ease-in-out infinite;
+}
+
+#badge-name {
+  max-width: 140px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.score-icon-btn {
+  background: linear-gradient(135deg, #a855f7, #7b2ff7);
+  border: none;
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  font-size: 17px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 2px 8px rgba(123,47,247,0.35);
+  flex-shrink: 0;
+}
+
+.score-icon-btn:hover {
+  transform: scale(1.15);
+  box-shadow: 0 4px 14px rgba(123,47,247,0.55);
+}
+
+.score-icon-btn.active {
+  transform: scale(1.05) rotate(15deg);
+}
+
+/* ===== SCORE PANEL — slides down below the info bar ===== */
+.score-panel {
+  position: absolute;
+  top: 68px;
+  right: 20px;
+  width: min(340px, calc(100vw - 40px));
+  background: rgba(255,255,255,0.98);
+  border: 2.5px solid #d0a0ff;
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(123,47,247,0.22);
+  z-index: 49;
+  /* closed by default */
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.38s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.score-panel.open {
+  max-height: 68vh;
+  overflow-y: auto;
+}
+
+.score-panel-inner {
+  padding: 16px 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.score-student-header {
+  font-size: 1rem;
+  font-weight: bold;
+  color: #7b2ff7;
+  text-align: center;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #e8d5ff;
+}
+
+.score-activity-row {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 10px 12px;
+  background: linear-gradient(135deg, #f9f3ff, #f0f8ff);
+  border-radius: 12px;
+  border: 1.5px solid #e8d5ff;
+}
+
+.score-act-name {
+  font-size: 0.88rem;
+  font-weight: bold;
+  color: #444;
+}
+
+.score-not-played {
+  font-size: 0.8rem;
+  color: #bbb;
+  font-style: italic;
+}
+
+.score-counts {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.score-correct-pill {
+  background: #d4f8e3;
+  color: #1a7a40;
+  border-radius: 20px;
+  padding: 3px 10px;
+  font-size: 0.78rem;
+  font-weight: bold;
+}
+
+.score-wrong-pill {
+  background: #fde8e8;
+  color: #b03030;
+  border-radius: 20px;
+  padding: 3px 10px;
+  font-size: 0.78rem;
+  font-weight: bold;
+}
+
+.score-problems {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  align-items: center;
+  margin-top: 2px;
+}
+
+.problems-label {
+  font-size: 0.76rem;
+  color: #e67e22;
+  font-weight: bold;
+}
+
+.problem-word {
+  background: #fff3cd;
+  color: #856404;
+  border: 1px solid #ffc107;
+  border-radius: 8px;
+  padding: 2px 8px;
+  font-size: 0.76rem;
+  font-weight: bold;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 500px) {
+  body { font-size: 22px; }
+  .btn { padding: 18px 28px; font-size: 1rem; }
+  .screen-title { font-size: 1.6rem; }
+  .placeholder-box { padding: 28px 24px; }
+  .act1-bottom-row { gap: 24px; }
+  .card { width: 130px; }
+  .card img { width: 100px; height: 100px; }
+  .drop-zone { width: 130px; min-height: 175px; }
+  .completion-box { padding: 36px 28px; }
+  .a4-grid { grid-template-columns: repeat(3, 100px); gap: 12px; }
+  .flip-card { width: 100px; height: 130px; }
+  .flip-card-back img { width: 64px; height: 64px; }
+  .flip-card-back .flip-label { font-size: 13px; }
+  .flip-card-front { font-size: 2rem; }
+  .pairs-display { font-size: 0.95rem; padding: 6px 18px; }
+}

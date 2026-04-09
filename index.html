@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WordSmasher</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ============================================================
+       SCREEN 1 — Start Menu
+  ============================================================ -->
+  <div id="screen-start" class="screen">
+    <img src="WordLearnerTitle.png" alt="WordSmasher" class="title-img" />
+    <div class="name-form">
+      <label class="name-label" for="student-name-input">Who's learning today? 🌟</label>
+      <input id="student-name-input" class="name-input" type="text"
+             placeholder="Type your name…" maxlength="20"
+             onkeydown="if(event.key==='Enter')submitName()" />
+      <button class="btn btn-pink" onclick="submitName()">Let's Go! 🚀</button>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       SCREEN 2 — Rhyming Words Menu
+  ============================================================ -->
+  <div id="screen-rhyming" class="screen">
+    <button class="back-btn" onclick="showScreen('start')">⬅ Back</button>
+
+    <!-- Student name + score toggle (top-right) -->
+    <div class="student-info-bar">
+      <span id="badge-name">Student</span>
+      <button class="score-icon-btn" id="score-icon-btn" onclick="toggleScores()" title="View scores">📊</button>
+    </div>
+
+    <!-- Score dropdown panel — slides down below the info bar -->
+    <div id="score-panel" class="score-panel"></div>
+
+    <h1 class="screen-title">Choose an Activity!</h1>
+
+    <div class="activity-buttons">
+      <button class="btn btn-green" onclick="startActivity1()">
+        🖼️ Activity 1: Picture Match
+      </button>
+      <button class="btn btn-blue" onclick="startActivity2()">
+        🔊 Activity 2: Sound Match
+      </button>
+      <button class="btn btn-orange" onclick="startActivity3()">
+        🤔 Activity 3: Odd One Out
+      </button>
+      <button class="btn btn-pink" onclick="startActivity4()">
+        🃏 Activity 4: Flip &amp; Match
+      </button>
+      <button class="btn btn-teal" onclick="startActivity5()">
+        🎴 Activity 5: Card Deal
+      </button>
+      <button class="btn btn-gold" onclick="startBoth()">
+        ⭐ Both!
+      </button>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       SCREEN 3 — Activity 1: Picture Match
+  ============================================================ -->
+  <div id="screen-activity1" class="screen">
+    <button class="back-btn" onclick="backFromActivity1()">⬅ Back</button>
+    <div id="a1-round-counter" class="round-counter">Round 1 / 5</div>
+
+    <!-- Draggable choice cards -->
+    <div id="a1-choices" class="act1-choices-row"></div>
+
+    <!-- Prompt + Drop Zone -->
+    <div class="act1-bottom-row">
+      <div class="prompt-section">
+        <div id="a1-prompt-card" class="card prompt-card"></div>
+        <div class="prompt-hint">Find the rhyme! 🎵</div>
+      </div>
+      <div id="a1-dropzone" class="drop-zone">
+        <span class="drop-label">Drop Here!</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       SCREEN 4 — Activity 2: Sound Match
+  ============================================================ -->
+  <div id="screen-activity2" class="screen">
+    <button class="back-btn" onclick="backFromActivity2()">⬅ Back</button>
+    <div id="a2-round-counter" class="round-counter">Round 1 / 5</div>
+
+    <!-- Draggable image choices -->
+    <div id="a2-choices" class="act1-choices-row"></div>
+
+    <!-- Text word prompt + drop zone -->
+    <div class="act1-bottom-row">
+      <div class="prompt-section">
+        <div id="a2-prompt-card" class="card a2-prompt-card"></div>
+        <div class="prompt-hint">Find the rhyme! 🎵</div>
+      </div>
+      <div id="a2-dropzone" class="drop-zone">
+        <span class="drop-label">Drop Here!</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Activity 2 — Round Completion Overlay -->
+  <div id="a2-complete" class="completion-overlay" style="display:none">
+    <div class="completion-box">
+      <div class="completion-emoji">🎉</div>
+      <div class="completion-text">Great Job!</div>
+      <div class="completion-buttons">
+        <button class="btn btn-green" onclick="startActivity2()">▶ Play Again</button>
+        <button class="btn btn-purple" onclick="document.getElementById('a2-complete').style.display='none';showScreen('rhyming')">⬅ Back to Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Activity 1 — Round Completion Overlay -->
+  <div id="a1-complete" class="completion-overlay" style="display:none">
+    <div class="completion-box">
+      <div class="completion-emoji">🎉</div>
+      <div class="completion-text">Great Job!</div>
+      <div id="a1-complete-buttons" class="completion-buttons">
+        <button class="btn btn-green" onclick="startActivity1()">▶ Play Again</button>
+        <button class="btn btn-purple" onclick="document.getElementById('a1-complete').style.display='none';showScreen('rhyming')">⬅ Back to Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       SCREEN 5 — Activity 3: Odd One Out
+  ============================================================ -->
+  <div id="screen-activity3" class="screen">
+    <button class="back-btn" onclick="backFromActivity3()">⬅ Back</button>
+    <div id="a3-round-counter" class="round-counter">Round 1 / 5</div>
+
+    <h2 class="screen-title">Which one doesn't rhyme? 🤔</h2>
+
+    <!-- Three tap-to-answer cards -->
+    <div id="a3-choices" class="act1-choices-row"></div>
+  </div>
+
+  <!-- ============================================================
+       SCREEN 6 — Activity 4: Flip & Match
+  ============================================================ -->
+  <div id="screen-activity4" class="screen">
+    <button class="back-btn" onclick="backFromActivity4()">⬅ Back</button>
+    <div id="a4-round-counter" class="round-counter">Round 1 / 5</div>
+
+    <h2 class="screen-title">Flip &amp; Match! 🃏</h2>
+    <div id="a4-pairs-display" class="pairs-display">Pairs Found: 0 / 3</div>
+
+    <!-- 6 face-down flip cards (3 rhyming pairs) -->
+    <div id="a4-grid" class="a4-grid"></div>
+  </div>
+
+  <!-- Activity 3 — Round Completion Overlay -->
+  <div id="a3-complete" class="completion-overlay" style="display:none">
+    <div class="completion-box">
+      <div class="completion-emoji">🎉</div>
+      <div class="completion-text">Amazing!</div>
+      <div class="completion-buttons">
+        <button class="btn btn-green" onclick="startActivity3()">▶ Play Again</button>
+        <button class="btn btn-purple" onclick="document.getElementById('a3-complete').style.display='none';showScreen('rhyming')">⬅ Back to Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Activity 4 — Round Completion Overlay -->
+  <div id="a4-complete" class="completion-overlay" style="display:none">
+    <div class="completion-box">
+      <div class="completion-emoji">🌟</div>
+      <div class="completion-text">Rhyme Master!</div>
+      <div class="completion-buttons">
+        <button class="btn btn-green" onclick="startActivity4()">▶ Play Again</button>
+        <button class="btn btn-purple" onclick="document.getElementById('a4-complete').style.display='none';showScreen('rhyming')">⬅ Back to Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       SCREEN 7 — Activity 5: Card Deal
+  ============================================================ -->
+  <div id="screen-activity5" class="screen">
+    <button class="back-btn" onclick="backFromActivity5()">⬅ Back</button>
+    <div id="a5-round-counter" class="round-counter">Round 1 / 5</div>
+
+    <h2 class="screen-title">Which card rhymes? 🎴</h2>
+
+    <!-- Prompt word card (flies in from top) -->
+    <div class="a5-prompt-area">
+      <div id="a5-prompt-card" class="card a5-prompt-card"></div>
+      <div class="prompt-hint">Tap the rhyme! 🎵</div>
+    </div>
+
+    <!-- 2×2 grid — cards fly in from the 4 corners -->
+    <div id="a5-grid" class="a5-grid"></div>
+  </div>
+
+  <!-- Activity 5 — Round Completion Overlay -->
+  <div id="a5-complete" class="completion-overlay" style="display:none">
+    <div class="completion-box">
+      <div class="completion-emoji">🎴</div>
+      <div class="completion-text">Card Dealer!</div>
+      <div class="completion-buttons">
+        <button class="btn btn-green" onclick="startActivity5()">▶ Play Again</button>
+        <button class="btn btn-purple" onclick="document.getElementById('a5-complete').style.display='none';showScreen('rhyming')">⬅ Back to Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts: data first, then app logic -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
